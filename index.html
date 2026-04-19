@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LEO PARTY!!!</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  color: lime;
+  font-family: "Comic Sans MS", cursive;
+  animation: bgflash 0.5s infinite alternate;
+}
+
+@keyframes bgflash {
+  from { background: black; }
+  to { background: purple; }
+}
+
+#invitation {
+  position: fixed;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 36px;
+  font-weight: bold;
+  color: yellow;
+  text-shadow: 3px 3px red;
+  z-index: 10;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.face {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 3px solid white;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  color: cyan;
+  font-size: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<div id="invitation">
+  🎉 LEO PARTY!!! 🎉<br>
+  Saturday 15th August 2026<br>
+  Civic Hotel<br>
+  388 Pitt St, Sydney<br>
+  7pm — Late<br>
+  Let's party like we're 30 again - wear your dancing shoes!!!
+</div>
+
+<div id="footer">
+  <marquee>🔥 LEO PARTY!!! DON'T MISS IT 🔥</marquee>
+</div>
+
+<script>
+const images = [
+  "gards.jpg",
+  "kristen.jpg",
+  "rachel.jpg",
+  "sean.jpg"
+];
+
+class Bouncer {
+  constructor(src) {
+    this.img = document.createElement("img");
+    this.img.src = src;
+    this.img.className = "face";
+
+    this.img.onerror = () => {
+      this.img.style.display = "none";
+    };
+
+    document.body.appendChild(this.img);
+
+    this.x = Math.random() * window.innerWidth;
+    this.y = Math.random() * window.innerHeight;
+
+    this.dx = (Math.random() * 4) + 2;
+    this.dy = (Math.random() * 4) + 2;
+  }
+
+  move() {
+    this.x += this.dx;
+    this.y += this.dy;
+
+    if (this.x <= 0 || this.x + 100 >= window.innerWidth) {
+      this.dx *= -1;
+    }
+
+    if (this.y <= 0 || this.y + 100 >= window.innerHeight) {
+      this.dy *= -1;
+    }
+
+    this.img.style.left = this.x + "px";
+    this.img.style.top = this.y + "px";
+  }
+}
+
+const bouncers = [];
+
+images.forEach(src => {
+  for (let i = 0; i < 6; i++) {
+    bouncers.push(new Bouncer(src));
+  }
+});
+
+function animate() {
+  bouncers.forEach(b => b.move());
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
